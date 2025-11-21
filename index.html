@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <title>Padel Tracker – Modern Premium</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    /* --- PREMIUM DESIGN A --- */
+    :root {
+      --bg: #050816;
+      --bg2: #0a0f1f;
+      --card: rgba(15, 23, 42, 0.9);
+      --accent: #22c55e;
+      --accent-soft: rgba(34,197,94,0.18);
+      --text: #e5e7eb;
+      --text-soft: #9ca3af;
+      --radius: 20px;
+      --shadow: 0 18px 45px rgba(0,0,0,0.55);
+    }
+
+    /* Global: sauberes Layout / kein horizontales Scrollen */
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, sans-serif;
+      color: var(--text);
+      background: url('https://images.unsplash.com/photo-1599058917212-d750089bc07c') center/cover fixed;
+      overflow-x: hidden;
+    }
+
+    .backdrop {
+      backdrop-filter: blur(26px) brightness(0.4);
+      min-height: 100vh;
+      padding: 24px 16px 32px;
+      background: radial-gradient(circle at top left, rgba(34,197,94,0.22), transparent 55%),
+                  radial-gradient(circle at bottom right, rgba(56,189,248,0.18), transparent 55%),
+                  rgba(3,7,18,0.85);
+    }
+
+    .app-header {
+      max-width: 1300px;
+      margin: 0 auto 18px auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      color: var(--text-soft);
+    }
+
+    .logo-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.9);
+      border: 1px solid rgba(148,163,184,0.35);
+      box-shadow: 0 12px 25px rgba(15,23,42,0.85);
+    }
+
+    .logo-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 25% 20%, #bbf7d0, #22c55e, #16a34a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      color: #022c22;
+    }
+
+    .logo-text-main {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #e5e7eb;
+    }
+
+    .logo-text-sub {
+      font-size: 11px;
+      color: var(--text-soft);
+    }
+
+    .header-meta {
+      font-size: 11px;
+      text-align: right;
+      line-height: 1.4;
+    }
+
+    .header-meta span {
+      display: block;
+      opacity: 0.9;
+    }
+
+    @media(max-width: 700px){
+      .app-header { flex-direction: column; align-items: flex-start; }
+      .header-meta { text-align: left; }
+    }
+
+    .shell {
+      max-width: 1300px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 420px 1fr;
+      gap: 20px;
+    }
+
+    @media(max-width: 900px){
+      .shell { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: linear-gradient(145deg, rgba(15,23,42,0.96), rgba(15,23,42,0.9));
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(148,163,184,0.25);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top left, rgba(148,163,184,0.22), transparent 55%);
+      opacity: 0.3;
+      pointer-events: none;
+      mix-blend-mode: soft-light;
+    }
+
+    h2 {
+      margin-top: 0;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+
+    label {
+      font-size: 13px;
+      color: var(--text-soft);
+      margin-bottom: 5px;
+      display: block;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(15,23,42,0.85);
+      border: 1px solid rgba(255,255,255,0.25);
+      color: #e5e7eb;
+      margin-bottom: 12px;
+      font-size: 14px;
+      box-sizing: border-box;
+    }
+
+    input[type="date"] {
+      line-height: 1.2;
+      padding-top: 10px;
+      padding-bottom: 10px;
+    }
+
+    button {
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent), #16a34a);
+      color: #022c22;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      margin-top: 6px;
+      box-shadow: 0 10px 25px rgba(34,197,94,0.55);
+      transition: transform 0.15s ease-out, box-shadow 0.15s ease-out, background 0.15s;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 16px 32px rgba(34,197,94,0.7);
+    }
+
+    button:active {
+      transform: translateY(0);
+      box-shadow: 0 8px 20px rgba(34,197,94,0.5);
+    }
+
+    .ghost {
+      background: rgba(15,23,42,0.95);
+      color: var(--text);
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.5);
+      box-shadow: none;
+    }
+
+    .ghost:hover {
+      background: rgba(31,41,55,0.98);
+      box-shadow: 0 8px 18px rgba(15,23,42,0.7);
+    }
+
+    .ghost.danger:hover {
+      border-color: rgba(248,113,113,0.9);
+      color: #fecaca;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 14px;
+      position: relative;
+      z-index: 1;
+    }
+
+    th, td {
+      padding: 10px 6px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    th {
+      color: var(--text-soft);
+      font-weight: 500;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .actions button {
+      padding: 5px 10px;
+      font-size: 12px;
+      margin-right: 6px;
+      border-radius: 8px;
+    }
+
+    .formcurve {
+      display: flex;
+      gap: 4px;
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+    .formcurve span {
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(255,255,255,0.05);
+    }
+
+    /* MOBILE-ANPASSUNGEN */
+    @media (max-width: 900px) {
+      .shell {
+        grid-template-columns: 1fr;
+        max-width: 600px;
+        margin: 0 auto;       /* Inhalt zentrieren */
+      }
+
+      .card {
+        margin-bottom: 16px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .backdrop {
+        padding: 16px 10px 24px;
+      }
+
+      .card {
+        padding: 16px 14px;
+        border-radius: 16px;
+      }
+
+      /* iPhone: kein Zoom beim Tippen – aber Datum kleiner lassen */
+      input:not([type="date"]), select {
+        font-size: 16px;
+      }
+
+      /* Datum separat normal halten */
+      input[type="date"] {
+        font-size: 14px;
+        width: 100%;
+        max-width: 260px;
+        margin: 0 auto;
+        display: block;
+      }
+
+      /* Hintergrund auf iOS stabiler */
+      body {
+        background-attachment: scroll;
+      }
+
+      /* Tabellen: lieber umbrechen statt alles schrumpfen */
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      th, td {
+        padding: 8px 4px;
+        font-size: 12px;
+        white-space: normal;
+        word-break: break-word;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="backdrop">
+  <div class="app-header">
+    <div class="logo-pill">
+      <div class="logo-icon">P</div>
+      <div>
+        <div class="logo-text-main">Padel Tracker</div>
+        <div class="logo-text-sub">Friends League · 1vs1 &amp; 2vs2</div>
+      </div>
+    </div>
+    <div class="header-meta">
+      <span>Scoring: Sieg +2 / Niederlage -2</span>
+      <span>Tie-Break (6:6): Sieg +1 / Niederlage -1</span>
+    </div>
+  </div>
+<div class="shell">
+
+  <!-- LEFT COLUMN -->
+  <div>
+    <div class="card">
+      <h2>Spieler hinzufügen</h2>
+      <input id="playerName" autocomplete="off" placeholder="Spielername" />
+      <label style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-soft);margin:2px 0 6px;">
+        <input type="checkbox" id="isPlaceholder" style="width:auto;margin:0;" />
+        Platzhalter (nicht in Rangliste zählen)
+      </label>
+      <button onclick="addPlayer()">Hinzufügen</button>
+      <div id="playersList" style="margin-top:10px;"></div>
+    </div>
+
+    <div class="card">
+      <h2>Neue Partie</h2>
+
+      <label>Modus</label>
+      <select id="mode">
+        <option value="3">Kurzes Match (Erster auf 3)</option>
+        <option value="6">Grosses Match (Erster auf 6)</option>
+      </select>
+
+      <label>Spieltyp</label>
+      <select id="matchType" onchange="updateMatchTypeUI()">
+        <option value="1v1">1 vs 1</option>
+        <option value="2v2">2 vs 2</option>
+      </select>
+
+      <label>Datum</label>
+      <input id="matchDate" type="date" />
+
+      <label>Team 1 – Spieler</label>
+      <select id="team1p1"></select>
+      <select id="team1p2"></select>
+
+      <label>Team 2 – Spieler</label>
+      <select id="team2p1"></select>
+      <select id="team2p2"></select>
+
+      <label>Satzresultat</label>
+      <div style="display:flex; gap:10px;">
+        <input id="s1" type="number" min="0" placeholder="Team 1" />
+        <input id="s2" type="number" min="0" placeholder="Team 2" />
+      </div>
+
+      <label><input id="tiebreak" type="checkbox" /> Tie-Break gespielt (6:6 erreicht)</label>
+
+      <label>Gewinnerteam</label>
+      <select id="winnerTeam">
+        <option value="1">Team 1</option>
+        <option value="2">Team 2</option>
+      </select>
+
+      <button onclick="addMatch()">Partie speichern</button>
+    </div>
+  </div>
+
+  <!-- RIGHT COLUMN -->
+  <div>
+    <div class="card">
+      <h2>Rangliste</h2>
+      <table id="leaderboard"></table>
+    </div>
+
+    <div class="card">
+      <h2>Match Historie</h2>
+      <table id="history"></table>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- Firebase + App-Logik -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+  import { getDatabase, ref, set, push, onValue, remove, update } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyBFfH5kCm4fI9LwsAczjPLPVjvQfo-jGUc",
+    authDomain: "padelnonen2.firebaseapp.com",
+    projectId: "padelnonen2",
+    storageBucket: "padelnonen2.firebasestorage.app",
+    messagingSenderId: "1005882355538",
+    appId: "1:1005882355538:web:32a35ec8e7a0e48082548b",
+    databaseURL: "https://padelnonen2-default-rtdb.europe-west1.firebasedatabase.app"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getDatabase(app);
+
+  const playersRef = ref(db, "players");
+  const matchesRef = ref(db, "matches");
+
+  let state = { players: [], matches: [] };
+  let editingMatchId = null;
+  let placeholdersExpanded = false;
+
+  const DEFAULT_PLAYERS = ['Timo', 'Nino', 'Romeo', 'Fra'];
+
+  // ---- Firebase Listener ----
+  onValue(playersRef, (snapshot) => {
+    const val = snapshot.val();
+    if (!val) {
+      // erste Initialisierung mit Default-Spielern
+      DEFAULT_PLAYERS.forEach(name => {
+        const id = crypto.randomUUID();
+        set(ref(db, `players/${id}`), {
+          id,
+          name,
+          placeholder: false,
+          fixed: true
+        });
+      });
+      return;
+    }
+    state.players = Object.values(val);
+    render();
+  });
+
+  onValue(matchesRef, (snapshot) => {
+    const val = snapshot.val();
+    state.matches = val ? Object.values(val) : [];
+    render();
+  });
+
+  // ---- Hilfsfunktionen ----
+  function addPlayer(){
+    const input = document.getElementById('playerName');
+    const name = input.value.trim();
+    if(!name) return;
+
+    const exists = state.players.some(p => p.name.toLowerCase() === name.toLowerCase());
+    if(exists){
+      alert('Ein Spieler mit diesem Namen existiert bereits.');
+      return;
+    }
+
+    const isPlaceholder = document.getElementById('isPlaceholder')?.checked ?? false;
+    const id = crypto.randomUUID();
+    set(ref(db, `players/${id}`), {
+      id,
+      name,
+      placeholder: isPlaceholder,
+      fixed: false
+    });
+
+    input.value = '';
+    if(document.getElementById('isPlaceholder')) document.getElementById('isPlaceholder').checked = false;
+  }
+
+  function addMatch(){
+    const s1Input = document.getElementById('s1');
+    const dateInput = document.getElementById('matchDate');
+    const s2Input = document.getElementById('s2');
+    const s1 = parseInt(s1Input.value, 10);
+    const s2 = parseInt(s2Input.value, 10);
+    const type = document.getElementById('matchType').value;
+
+    if(Number.isNaN(s1) || Number.isNaN(s2)){
+      alert('Bitte gültige Sätze eintragen');
+      return;
+    }
+
+    const tiebreakEl = document.getElementById('tiebreak');
+    if(s1 === s2 && !tiebreakEl.checked){
+      alert('Unentschieden nur bei Tie-Break möglich (6:6)');
+      return;
+    }
+
+    let team1 = [];
+    let team2 = [];
+
+    const team1p1 = document.getElementById('team1p1');
+    const team1p2 = document.getElementById('team1p2');
+    const team2p1 = document.getElementById('team2p1');
+    const team2p2 = document.getElementById('team2p2');
+
+    if(type === '1v1'){
+      const p1 = team1p1.value;
+      const p2 = team2p1.value;
+      if(!p1 || !p2){
+        alert('Bitte beide Spieler für 1 vs 1 auswählen.');
+        return;
+      }
+      if(p1 === p2){
+        alert('Ein Spieler kann nicht gegen sich selbst spielen.');
+        return;
+      }
+      team1 = [p1];
+      team2 = [p2];
+    } else {
+      const p1 = team1p1.value;
+      const p2 = team1p2.value;
+      const p3 = team2p1.value;
+      const p4 = team2p2.value;
+      if(!p1 || !p2 || !p3 || !p4){
+        alert('Bitte alle 4 Spieler für 2 vs 2 auswählen.');
+        return;
+      }
+      const ids = [p1,p2,p3,p4];
+      const uniq = new Set(ids);
+      if(uniq.size < 4){
+        alert('Jeder Spieler darf nur einmal vorkommen.');
+        return;
+      }
+      team1 = [p1,p2];
+      team2 = [p3,p4];
+    }
+
+    const mode = parseInt(document.getElementById('mode').value, 10);
+    const date = dateInput ? dateInput.value : '';
+    const winner = parseInt(document.getElementById('winnerTeam').value, 10);
+    const isTiebreak = !!tiebreakEl.checked;
+
+    if(editingMatchId){
+      update(ref(db, `matches/${editingMatchId}`), {
+        mode,
+        type,
+        team1,
+        team2,
+        s1,
+        s2,
+        tiebreak: isTiebreak,
+        winner,
+        date
+      });
+    } else {
+      const id = crypto.randomUUID();
+      set(ref(db, `matches/${id}`), {
+        id,
+        mode,
+        type,
+        team1,
+        team2,
+        s1,
+        s2,
+        tiebreak: isTiebreak,
+        winner,
+        date
+      });
+    }
+
+    editingMatchId = null;
+    const saveBtn = document.querySelector('button[onclick="addMatch()"]');
+    if(saveBtn) saveBtn.textContent = 'Partie speichern';
+
+    s1Input.value = '';
+    s2Input.value = '';
+    if(dateInput) dateInput.value = '';
+    tiebreakEl.checked = false;
+    document.getElementById('winnerTeam').value = '1';
+    document.getElementById('matchType').value = '1v1';
+    team1p1.value = '';
+    team1p2.value = '';
+    team2p1.value = '';
+    team2p2.value = '';
+    updateMatchTypeUI();
+  }
+
+  function editMatch(id){
+    const match = state.matches.find(m => m.id === id);
+    if(!match) return;
+    editingMatchId = id;
+
+    document.getElementById('mode').value = String(match.mode);
+    if(document.getElementById('matchDate')){
+      document.getElementById('matchDate').value = match.date || '';
+    }
+    document.getElementById('matchType').value = match.type;
+
+    const team1p1 = document.getElementById('team1p1');
+    const team1p2 = document.getElementById('team1p2');
+    const team2p1 = document.getElementById('team2p1');
+    const team2p2 = document.getElementById('team2p2');
+
+    if(match.type === '1v1'){
+      team1p1.value = match.team1[0] || '';
+      team2p1.value = match.team2[0] || '';
+      team1p2.value = '';
+      team2p2.value = '';
+    } else {
+      team1p1.value = match.team1[0] || '';
+      team1p2.value = match.team1[1] || '';
+      team2p1.value = match.team2[0] || '';
+      team2p2.value = match.team2[1] || '';
+    }
+
+    document.getElementById('s1').value = match.s1;
+    document.getElementById('s2').value = match.s2;
+    document.getElementById('tiebreak').checked = !!match.tiebreak;
+    document.getElementById('winnerTeam').value = String(match.winner);
+
+    const saveBtn = document.querySelector('button[onclick="addMatch()"]');
+    if(saveBtn) saveBtn.textContent = 'Partie aktualisieren';
+
+    updateMatchTypeUI();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function deleteMatch(id){
+    if(!confirm('Dieses Match wirklich löschen? Dieser Schritt kann nicht rückgängig gemacht werden.')) return;
+    remove(ref(db, `matches/${id}`));
+  }
+
+  function deletePlayer(id){
+    const player = state.players.find(p => p.id === id);
+    if(!player) return;
+    if(player.fixed){
+      alert('Feste Stammspieler können nicht gelöscht werden.');
+      return;
+    }
+    const used = state.matches.some(m => m.team1.includes(id) || m.team2.includes(id));
+    if(used){
+      alert('Dieser Spieler ist noch in Partien verwendet und kann nicht gelöscht werden. Bitte zuerst die betreffenden Partien löschen.');
+      return;
+    }
+    remove(ref(db, `players/${id}`));
+  }
+
+  function computeStats(){
+    const stats = {};
+    state.players.forEach(p => {
+      if(p.placeholder) return;
+      stats[p.id] = {
+        name: p.name,
+        matches: 0,
+        wins: 0,
+        losses: 0,
+        points: 0,
+        form: []
+      };
+    });
+
+    state.matches.forEach(m => {
+      const wt = m.winner === 1 ? m.team1 : m.team2;
+      const lt = m.winner === 1 ? m.team2 : m.team1;
+      const delta = m.tiebreak ? 1 : 2;
+
+      wt.forEach(id => {
+        if(!stats[id]) return;
+        stats[id].matches++;
+        stats[id].wins++;
+        stats[id].points += delta;
+        stats[id].form.push("W");
+      });
+      lt.forEach(id => {
+        if(!stats[id]) return;
+        stats[id].matches++;
+        stats[id].losses++;
+        stats[id].points -= delta;
+        stats[id].form.push("L");
+      });
+    });
+
+    Object.values(stats).forEach(s => {
+      if(s.form.length > 3){
+        s.form = s.form.slice(-3);
+      }
+    });
+
+    return Object.values(stats).sort((a,b) => b.points - a.points);
+  }
+
+  function render(){
+    const lb = document.getElementById('leaderboard');
+    const hist = document.getElementById('history');
+    const playersList = document.getElementById('playersList');
+
+    ['team1p1','team1p2','team2p1','team2p2'].forEach(sel => {
+      const el = document.getElementById(sel);
+      if (!el) return;
+      const options = ['<option value="">Spieler wählen</option>']
+        .concat(state.players.map(p => `<option value="${p.id}">${p.name}</option>`));
+      el.innerHTML = options.join('');
+    });
+
+    if(!state.players.length){
+      playersList.innerHTML = '<p style="font-size:13px;color:var(--text-soft);margin:4px 0 0;">Noch keine Spieler angelegt.</p>';
+    } else {
+      const normalPlayers = state.players.filter(p => !p.placeholder);
+      const placeholderPlayers = state.players.filter(p => p.placeholder);
+
+      let html = '';
+
+      if(normalPlayers.length){
+        html += '<p style="font-size:13px;color:var(--text-soft);margin:4px 0 6px;">Aktive Spieler:</p>';
+        html += normalPlayers.map(p => `
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;font-size:13px;">
+            <span>${p.name}</span>
+          </div>
+        `).join('');
+      }
+
+      if(placeholderPlayers.length){
+        const count = placeholderPlayers.length;
+        const label = placeholdersExpanded ? 'Platzhalter ausblenden' : 'Platzhalter anzeigen';
+        html += `
+          <div style="margin-top:8px;">
+            <button class="ghost" style="padding:4px 10px;font-size:11px;" onclick="togglePlaceholders()">
+              ${label} (${count})
+            </button>
+          </div>
+          <div id="placeholderList" style="margin-top:6px;${placeholdersExpanded ? '' : 'display:none;'}">
+            ${placeholderPlayers.map(p => `
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;font-size:13px;">
+                <span>${p.name} (Platzhalter)</span>
+                <button class="ghost" style="padding:3px 8px;font-size:11px;" onclick="deletePlayer('${p.id}')">Löschen</button>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      playersList.innerHTML = html || '<p style="font-size:13px;color:var(--text-soft);margin:4px 0 0;">Keine Spieler vorhanden.</p>';
+    }
+
+    const stats = computeStats();
+    lb.innerHTML = `
+      <tr>
+        <th>Spieler</th>
+        <th>Spiele</th>
+        <th>W/L</th>
+        <th>Siegquote</th>
+        <th>Form</th>
+        <th>Punkte</th>
+      </tr>
+      ${stats.map(s => `
+        <tr>
+          <td>${s.name}</td>
+          <td>${s.matches}</td>
+          <td>${s.wins}/${s.losses}</td>
+          <td>${s.matches > 0 ? Math.round((s.wins / s.matches) * 100) + '%' : '-'}</td>
+          <td>
+            <div class="formcurve">
+              ${s.form.length ? s.form.map(f => `<span>${f}</span>`).join('') : '-'}
+            </div>
+          </td>
+          <td>${s.points}</td>
+        </tr>
+      `).join('')}
+    `;
+
+    hist.innerHTML = `
+      <tr><th>Match</th><th>Datum</th><th>Resultat</th><th>Aktion</th></tr>
+      ${state.matches.map(m => `
+        <tr>
+          <td>${m.team1.map(id => getName(id)).join(' & ')} vs ${m.team2.map(id => getName(id)).join(' & ')}</td>
+          <td>${formatDate(m.date)}</td>
+          <td>${m.s1}:${m.s2} ${m.tiebreak ? '(Tie-Break)' : ''}</td>
+          <td class="actions">
+            <button class="ghost" onclick="editMatch('${m.id}')">Bearbeiten</button>
+            <button class="ghost danger" onclick="deleteMatch('${m.id}')">Löschen</button>
+          </td>
+        </tr>
+      `).join('')}
+    `;
+
+    updateMatchTypeUI();
+  }
+
+  function formatDate(dateStr){
+    if(!dateStr) return '';
+    const d = new Date(dateStr);
+    if(Number.isNaN(d.getTime())) return dateStr;
+    const day = String(d.getDate()).padStart(2,'0');
+    const month = String(d.getMonth()+1).padStart(2,'0');
+    const year = d.getFullYear();
+    return `${day}.${month}.${year}`;
+  }
+
+  function togglePlaceholders(){
+    placeholdersExpanded = !placeholdersExpanded;
+    render();
+  }
+
+  function getName(id){
+    const p = state.players.find(p => p.id === id);
+    return p ? p.name : '??';
+  }
+
+  function updateMatchTypeUI(){
+    const typeSelect = document.getElementById('matchType');
+    if(!typeSelect) return;
+    const type = typeSelect.value;
+
+    const team1p2 = document.getElementById('team1p2');
+    const team2p2 = document.getElementById('team2p2');
+
+    if(type === '1v1'){
+      if(team1p2){
+        team1p2.style.display = 'none';
+        team1p2.value = '';
+      }
+      if(team2p2){
+        team2p2.style.display = 'none';
+        team2p2.value = '';
+      }
+    } else {
+      if(team1p2){
+        team1p2.style.display = '';
+      }
+      if(team2p2){
+        team2p2.style.display = '';
+      }
+    }
+  }
+
+  // mach Funktionen global für onclick
+  window.addPlayer = addPlayer;
+  window.addMatch = addMatch;
+  window.editMatch = editMatch;
+  window.deleteMatch = deleteMatch;
+  window.deletePlayer = deletePlayer;
+  window.updateMatchTypeUI = updateMatchTypeUI;
+  window.togglePlaceholders = togglePlaceholders;
+
+</script>
+</body>
+</html>
